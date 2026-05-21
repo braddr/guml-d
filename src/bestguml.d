@@ -188,7 +188,7 @@ int main (string[] args)
     version (FASTCGI)
     {
         writelog ("start fcgi loop");
-        while(!shutdownguml && FCGX_Accept(&fcgi_in, &fcgi_out, &fcgi_err, &fcgi_envp) >= 0)
+        while(!shutdownguml && !fatal_error && FCGX_Accept(&fcgi_in, &fcgi_out, &fcgi_err, &fcgi_envp) >= 0)
         {
             guml_env = fcgi_envp;
 

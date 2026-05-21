@@ -1,5 +1,6 @@
 module mysql;
 
+import engine;
 import hash_table;
 import setup;
 import string_utils;
@@ -79,6 +80,7 @@ private char *exiterr ()
         fprintf (fp, "%s", err_msg.ptr);
         fclose (fp);
     }
+    fatal_error = 1;
     return err_msg.ptr;
 }
 
