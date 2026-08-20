@@ -15,6 +15,7 @@
     {\{\menu_cmd{Administration}{/admin}\}}
   }\{
     \menu_cmd{Command Reference}{/cmdref}
+    \menu_cmd{Old usage docs}{/docs}
   \}
 }
 

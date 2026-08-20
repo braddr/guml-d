@@ -7,37 +7,42 @@
 
 <a name="date">\header_box{75%}{\\\\date}</a>
 \simple_box{75%}{
-  blah
+    Return a date, two optional arguments:<br>
+    args[0]: date format string, default like "February 19, 1997"<br>
+    args[1]: time to convert. (as in "854523817"..)  defaults to current time
 }
 <br>
 <a name="email">\header_box{75%}{\\\\email}</a>
 \simple_box{75%}{
-  blah
+    Send an email.
 }
 <br>
 <a name="environ">\header_box{75%}{\\\\environ}</a>
 \simple_box{75%}{
-  blah
+    Returns a space separated list of the contents of the environment.  Each of the elements in that list are in the variable set and can be gotten via \\get.
 }
 <br>
 <a name="param">\header_box{75%}{\\\\param}</a>
 \simple_box{75%}{
-  blah
+    Returns the value of the Nth parameter, 1 based indexing.
 }
 <br>
 <a name="paramcount">\header_box{75%}{\\\\paramcount}</a>
 \simple_box{75%}{
-  blah
+    Returns the number of parameters passed to the current macro.
 }
 <br>
+<!--
 <a name="shell">\header_box{75%}{\\\\shell}</a>
 \simple_box{75%}{
   blah
 }
 <br>
+-->
 <a name="time">\header_box{75%}{\\\\time}</a>
 \simple_box{75%}{
-  blah
+    If passed no arguments, Return the unix time, # of seconds since Jan 1st, 1970 0:00 GMT<br>
+    If passed two arguments, give \\\\time a date format string, a date (in said format), and we'll return to you /that/ unix time.
 }
 
 \htmlfoot
