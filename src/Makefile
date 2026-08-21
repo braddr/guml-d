@@ -34,7 +34,7 @@ DB_OBJS = mysql.o
 DB_LIBS = -L/usr/lib64/mysql56 -lmysqlclient
 endif
 
-OTHER_LIBS = -lm
+OTHER_LIBS = -lm -lcurl
 
 ifdef DEBUG_BUILD
 DFLAGS += -gc
@@ -52,7 +52,7 @@ ifdef OPTIMIZE
 DFLAGS += -O -inline
 endif
 
-O_FILES = setup.o engine.o commands.o env_ops.o dir_ops.o file_ops.o math_ops.o \
+O_FILES = setup.o engine.o commands.o env_ops.o dir_ops.o file_ops.o get_token.o math_ops.o \
           string_ops.o email.o hash_table.o prims.o www.o calculator.o string_utils.o \
           $(DB_OBJS)
 
@@ -91,6 +91,8 @@ engine.o: engine.d
 env_ops.o: env_ops.d
 
 file_ops.o: file_ops.d
+
+get_token.o: get_token.d
 
 hash_table.o: hash_table.d
 

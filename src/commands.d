@@ -12,7 +12,7 @@ import file_ops;
 import math_ops;
 import prims;
 import string_ops;
-
+import get_token;
 import mysql;
 
 import core.stdc.string;
@@ -55,6 +55,7 @@ command[] commlist =
     { name: "filewrite",    flags: 0, c_arg: &guml_file_write   },
     { name: "fop",          flags: 0, c_arg: &guml_fop          },
     { name: "get",          flags: 0, c_arg: &guml_get          },
+    { name: "get_token",    flags: 0, c_arg: &guml_get_token    },
     { name: "htmlquote",    flags: 0, c_arg: &guml_htmlquote    },
     { name: "httpdecode",   flags: 0, c_arg: &guml_httpdecode   },
     { name: "httpencode",   flags: 0, c_arg: &guml_httpencode   },
