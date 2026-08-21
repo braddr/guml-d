@@ -61,7 +61,7 @@ ifdef FASTCGI
 LIBS += -lfcgi
 endif
 
-DMD=dmd
+DMD=ldmd2
 
 .SUFFIXES: .d
 .d.o:
