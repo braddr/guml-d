@@ -351,3 +351,78 @@ char *guml_httpencode(Data *out_string, const ref Data[] args)
     return null;
 }
 
+char *guml_decodesixtyfour(Data *out_string, const ref Data[] args)
+{
+    import std.base64;
+    import std.string : toStringz;
+
+    if (args.length != 1)
+        return cast(char*)"\\decodesixtyfour requires only 1 parameter";
+
+    string encoded = args[0].asString;
+
+    // Decode into a byte array
+    ubyte[] decodedBytes = Base64URLNoPadding.decode(encoded);
+
+    string decodedStr = cast(string)decodedBytes;
+    add_string(out_string, decodedStr);
+
+    return null;
+}
+
+char* guml_encodesixtyfour(Data *out_string, const ref Data[] args)
+{
+    if (args.length != 1)
+        return cast(char*)"\\decodesixtyfour requires only 1 parameter";
+
+    return cast(char*)"implement \\decodesixtyfour"; //null;
+}
+
+// \0 == key prefix
+// \1 == json string to decode
+char* guml_jsondecode(Data *out_string, const ref Data[] args)
+{
+    import string_utils : create_string;
+    import hash_table : insert_hash, calc_hash;
+    import std.json : JSONValue, JSONType, parseJSON;
+    import std.conv : to;
+
+    if (args.length != 2)
+        return cast(char*)"\\jsondecode{key prefix}{json string}";
+
+    string prefix = args[0].asString;
+    JSONValue jv;
+    try {
+       jv = parseJSON(args[1].asString);
+    } catch (Throwable e) {
+        writelog("exception: %.*s", cast(int)e.toString.length, e.toString.ptr);
+    }
+
+    try
+    {
+        foreach (string key, JSONValue value; jv.object)
+        {
+            key = prefix ~ key;
+            //writelog("value: %.*s", cast(int)value.str.length, value.str.ptr);
+            switch (value.type)
+            {
+                case JSONType.string:  insert_hash(create_string(key), create_string(value.str), calc_hash(key), 0); break;
+                case JSONType.false_:  insert_hash(create_string(key), create_string("false"), calc_hash(key), 0);   break;
+                case JSONType.true_:   insert_hash(create_string(key), create_string("true"), calc_hash(key), 0);   break;
+                case JSONType.object:  insert_hash(create_string(key), create_string("object"), calc_hash(key), 0);   break;
+                case JSONType.array:   insert_hash(create_string(key), create_string("array"), calc_hash(key), 0);   break;
+                case JSONType.integer: insert_hash(create_string(key), create_string(to!string(value.integer)), calc_hash(key), 0); break;
+                default:               insert_hash(create_string(key), create_string("unhandled: " ~ to!string(value.type)), calc_hash(key), 0); break;
+            }
+            add_string(out_string, " ");
+            add_string(out_string, key);
+        }
+    }
+    catch (Throwable e)
+    {
+        writelog("guml_jsondecode: exception: %.*s", cast(int)e.toString.length, e.toString.ptr);
+    }
+
+    return null;
+}
+
