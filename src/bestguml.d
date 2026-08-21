@@ -47,6 +47,11 @@ void FPUTS(const char* x)
 
 void processRequest(string[] args)
 {
+    import core.time;
+    import std.datetime.stopwatch;
+
+    StopWatch execution_timer;
+    execution_timer.start();
     setup_environment (args);
     init_engine();
 
@@ -173,7 +178,13 @@ void processRequest(string[] args)
 
     version (LOG_ONLY_ERRORS) {}
     else
-        writelog ("Done parsing.");
+    {
+        execution_timer.stop;
+        Duration d = execution_timer.peek;
+        //string s = d.toString();
+        long total = d.total!"usecs";
+        writelog ("Done parsing: %d usec", cast(int)total);
+    }
 
     sql_cleanup_after_page();
 }
