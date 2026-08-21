@@ -9,11 +9,6 @@ import core.stdc.stdio;
 import core.stdc.stdlib;
 import core.stdc.string;
 
-extern(C)
-{
-    extern __gshared int shutdownguml;
-}
-
 /* stops guml in a fastcgi environment */
 char *guml_shutdownguml(Data *out_string, const ref Data[] args)
 {
@@ -27,7 +22,7 @@ char *guml_shutdownguml(Data *out_string, const ref Data[] args)
     if (!*tmp)
         return cast(char*)"\\shutdownguml must be called by a privlidged user";
 
-    shutdownguml = 1;
+    fatal_error |= ErrorType.ProcessExit;
     return cast(char*)"\\shutdownguml -- shutting down";
 }
 
@@ -186,7 +181,7 @@ char *guml_exit (Data *out_string, const ref Data[] args)
     if (args.length != 0)
         return cast(char*)"\\exit requires no parameters";
 
-    fatal_error = 2;
+    fatal_error |= ErrorType.PageExit;
     return cast(char*)"\\exiting";
 }
 

@@ -23,7 +23,17 @@ enum wsw
 enum MAXDEPTH = 100;
 
 int depth;
-__gshared int fatal_error;
+
+// fatal_error flags
+enum ErrorType : uint
+{
+    OK             = 0,
+    ProcessExit    = 0x0000_0001,
+    PageExit       = 0x0000_0002,
+    TriggerHandler = 0x0000_0004,
+}
+
+__gshared uint fatal_error = ErrorType.OK;
 int free_err_res;
 
 void init_engine()
@@ -31,7 +41,7 @@ void init_engine()
     err_string.reset();
     modetrigger  = 0;
     depth        = 0;
-    fatal_error  = 0;
+    fatal_error  = ErrorType.OK;
     free_err_res = 0;
 }
 
@@ -247,7 +257,7 @@ extern(C) void guml_backend (Data *out_string, const(char) **ins, const ref Data
                             char[1024] tmp;
 
                             if (!fatal_error)
-                                fatal_error = 1;
+                                fatal_error |= ErrorType.TriggerHandler;
                             if (err)
                             {
                                 add_string(&err_string, err);
@@ -286,7 +296,7 @@ extern(C) void guml_backend (Data *out_string, const(char) **ins, const ref Data
                             char[128] buffer;
 
                             if (!fatal_error)
-                                fatal_error = 1;
+                                fatal_error |= ErrorType.TriggerHandler;
                             sprintf (buffer.ptr, "Undefined macro \"%s\" invoked.\n", commandstr.ptr);
                             add_string (&err_string, buffer.ptr);
                         }
@@ -296,7 +306,7 @@ extern(C) void guml_backend (Data *out_string, const(char) **ins, const ref Data
                             char[1024] tmp;
 
                             if (!fatal_error)
-                                fatal_error = 1;
+                                fatal_error |= ErrorType.TriggerHandler;
                             if (err)
                             {
                                 switch(free_err_res)

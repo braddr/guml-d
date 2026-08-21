@@ -22,8 +22,6 @@ extern(C)
 
     __gshared char** guml_env;
 
-    __gshared int shutdownguml = 0;
-
     version (FASTCGI)
     {
         struct FCGX_Stream;
@@ -61,7 +59,7 @@ void processRequest(string[] args)
         sql_reset_connection(); // will re-connect next time a query happens
     }
 
-    fatal_error = 0;
+    fatal_error = ErrorType.OK;
 
     Data* filename = find_hash_data ("FILENAME", calc_hash("FILENAME"));
     Data* err = find_hash_data("BASE_DIR", calc_hash("BASE_DIR"));  /* overloading usage of err */
@@ -115,7 +113,7 @@ void processRequest(string[] args)
                 insert_hash(create_string("ERROR_traceback"), create_string(err_string), calc_hash("ERROR_traceback"), 0);
                 err_string.reset();
             }
-            fatal_error = 0;
+            fatal_error = ErrorType.OK;
             filename = create_string("/handle-error");
             funcargs = [ *filename ];
             errstr = guml_file_include (&results, funcargs);
@@ -199,7 +197,7 @@ int main (string[] args)
     version (FASTCGI)
     {
         writelog ("start fcgi loop");
-        while(!shutdownguml && !fatal_error && FCGX_Accept(&fcgi_in, &fcgi_out, &fcgi_err, &fcgi_envp) >= 0)
+        while(((fatal_error & ErrorType.ProcessExit) == 0) && (FCGX_Accept(&fcgi_in, &fcgi_out, &fcgi_err, &fcgi_envp) >= 0))
         {
             guml_env = fcgi_envp;
 
@@ -230,7 +228,7 @@ int main (string[] args)
         clean_hash(HASH_ALL);
     }
 
-    writelog("shutting down");
+    writelog("shutting down: fatal_error = %d", fatal_error);
     sql_shutdown();
     clean_hash(HASH_BUILTIN);
 

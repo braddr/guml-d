@@ -80,7 +80,7 @@ private char *exiterr ()
         fprintf (fp, "%s", err_msg.ptr);
         fclose (fp);
     }
-    fatal_error = 1;
+    fatal_error |= ErrorType.ProcessExit;
     return err_msg.ptr;
 }
 
