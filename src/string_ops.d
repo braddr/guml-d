@@ -426,3 +426,15 @@ char* guml_jsondecode(Data *out_string, const ref Data[] args)
     return null;
 }
 
+char* guml_writelog(Data *out_string, const ref Data[] args)
+{
+    if (args.length == 0)
+        return cast(char*)"\\writelog requires at least one parameter";
+
+    foreach (arg; args)
+    {
+        writelog("%.*s", cast(int)arg.length, arg.asCharStar);
+    }
+
+    return null;
+}

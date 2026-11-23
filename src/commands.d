@@ -85,6 +85,7 @@ command[] commlist =
     { name: "time",         flags: 0, c_arg: &guml_time         },
     { name: "tmode",        flags: 0, c_arg: &guml_tmode        },
     { name: "unset",        flags: 0, c_arg: &guml_unset        },
+    { name: "writelog",     flags: 0, c_arg: &guml_writelog     },
 
     { name: "quote",        flags: CMD_QUOTED,              c_arg:       &guml_quote      },
     { name: "if",           flags: CMD_QUOTED | CMD_PARAMS, c_arg_param: &guml_if         },
