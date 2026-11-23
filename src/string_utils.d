@@ -21,7 +21,7 @@ public:
     bool opCast(T = bool)() const { return length_ > 1; }
 }
 
-enum LOGFILE = "/var/log/bestguml.log";
+enum LOGFILE = "/var/log/vqm/bestguml.log";
 
 void writelog(const char *msg, ...)
 {
