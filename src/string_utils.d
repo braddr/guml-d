@@ -21,12 +21,19 @@ public:
     bool opCast(T = bool)() const { return length_ > 1; }
 }
 
+static int page_num = 0;
+
+void incPageNum()
+{
+    page_num++;
+}
+
 enum LOGFILE = "/var/log/vqm/bestguml.log";
 
 void writelog(const char *msg, ...)
 {
-    timeval tp;
-    char[1024] str;
+    import std.datetime : Clock;
+    import core.time : msecs;
     static int mypid = -1;
     FILE   *fp;
     va_list ap;
@@ -37,9 +44,10 @@ void writelog(const char *msg, ...)
     fp = fopen(LOGFILE, "a");
     if (fp != null)
     {
-        gettimeofday(&tp, null);
-        sprintf(str.ptr, "%05d - %ld.%06ld", mypid, tp.tv_sec, tp.tv_usec);
-        fprintf(fp, "%s - ", str.ptr);
+        auto t = Clock.currTime();
+        t.fracSecs = msecs(0);
+        auto tstr = t.toISOExtString();
+        fprintf(fp, "%05d(%03d) - %.*s - ", mypid, page_num, cast(int)tstr.length, tstr.ptr);
         version(AArch64)
             va_start(ap, msg);
         else version(ARM)

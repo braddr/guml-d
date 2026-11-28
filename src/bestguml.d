@@ -182,6 +182,7 @@ void processRequest(string[] args)
         //string s = d.toString();
         long total = d.total!"usecs";
         writelog ("Done parsing: %d usec", cast(int)total);
+        incPageNum();
     }
 
     sql_cleanup_after_page();
